@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="page-title">Raw Audit Logs</h2>
+<div class="panel">
+    <p style="color: #a8b2c1;">Immutable ledger of all enforcement decisions (JSON Lines format).</p>
+    <div style="background: #000; padding: 15px; border: 1px solid #1a2235; height: 500px; overflow-y: auto;">
+        {% for log in logs %}
+            <div style="color: var(--neon-green); margin-bottom: 8px; font-size: 14px; border-bottom: 1px solid #111; padding-bottom: 5px;">{{ log }}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

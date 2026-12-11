@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Active Agents</h2>
+<div class="panel">
+    <h3 style="color: var(--neon-cyan);">AGENT_001</h3>
+    <p><strong>Security Level:</strong> 4</p>
+    <p><strong>Task Context:</strong> summarise_document</p>
+    <p><strong>Status:</strong> <span style="color: var(--neon-green);">OPERATIONAL</span></p>
+    <hr style="border-color: #1a2235; margin: 20px 0;">
+    <p>Current Permissions: <code style="color: var(--neon-green);">read_file, write_summary</code></p>
+    <p>Denied Permissions: <code style="color: var(--neon-red);">execute_shell, send_email</code></p>
+</div>
+{% endblock %}

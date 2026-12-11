@@ -1,0 +1,211 @@
+:root {
+    --bg-color: #050508;
+    --panel-bg: #0d0f17;
+    --neon-cyan: #00f3ff;
+    --neon-green: #00ff41;
+    --neon-red: #ff003c;
+    --neon-yellow: #ffcc00;
+    --text-main: #a8b2c1;
+    --border-color: #1a2235;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- LOGIN SCREEN STYLES --- */
+.login-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #0a1a2a 0%, #050508 100%);
+}
+
+.login-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+    padding: 40px;
+    width: 400px;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: var(--neon-cyan);
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #000;
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+/* --- DASHBOARD LAYOUT --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 0 20px 20px 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.sidebar-header h1 {
+    color: var(--neon-cyan);
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.nav-link {
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    border-left: 3px solid transparent;
+    transition: 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: rgba(0, 243, 255, 0.05);
+    border-left: 3px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.page-title {
+    color: var(--neon-cyan);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+/* --- CARDS (For Missions and Agents) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+    border-color: var(--neon-cyan);
+}
+
+.card-title {
+    color: var(--neon-cyan);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+.badge-green { color: var(--neon-green); border: 1px solid var(--neon-green); }
+.badge-red { color: var(--neon-red); border: 1px solid var(--neon-red); }
+.badge-yellow { color: var(--neon-yellow); border: 1px solid var(--neon-yellow); }
+
+/* Form Elements */
+select, input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    font-family: inherit;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+}
+
+button.action-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.action-btn:hover {
+    background: var(--neon-cyan);
+    color: #000;
+}

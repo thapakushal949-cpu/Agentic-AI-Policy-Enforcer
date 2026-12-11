@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHADOW // Mission Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>SHADOW SYSTEM</h1>
+        </div>
+        <a href="/" class="nav-link">Command Center</a>
+        <a href="/missions" class="nav-link">Mission Control</a>
+        <a href="/agents" class="nav-link">Agent Status</a>
+        <a href="/policy" class="nav-link">Policy Viewer</a>
+        <a href="/logs" class="nav-link">System Logs</a>
+        <a href="/profile" class="nav-link">Operator Profile</a>
+        <a href="/login" class="nav-link" style="margin-top: auto; color: var(--neon-red);">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
+

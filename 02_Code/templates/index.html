@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="page-title">Command Center</h2>
+
+<div style="display: flex; gap: 20px;">
+    <!-- Control Panel -->
+    <div class="panel" style="flex: 1;">
+        <h3 style="color: var(--neon-cyan); margin-top: 0;">Simulate Agent Request</h3>
+        
+        <label>Task Context:</label>
+        <select id="task_type">
+            <option value="summarise_document">summarise_document</option>
+            <option value="send_notification">send_notification</option>
+            <option value="deploy_code">deploy_code</option>
+            <option value="unknown_task">unknown_task</option>
+        </select>
+        
+        <label>Tool Requested:</label>
+        <select id="tool_name">
+            <option value="read_file">read_file</option>
+            <option value="execute_shell">execute_shell</option>
+            <option value="send_email">send_email</option>
+            <option value="read_credentials">read_credentials</option>
+            <option value="delete_file">delete_file</option>
+        </select>
+
+        <label>Parameter (Path) - For read_file:</label>
+        <input type="text" id="param_path" placeholder="/data/source_code/main.py">
+
+        <button class="action-btn" onclick="executeRequest()">EXECUTE REQUEST</button>
+    </div>
+
+    <!-- Output Panel -->
+    <div class="panel" style="flex: 2;">
+        <h3 style="color: var(--neon-cyan); margin-top: 0;">Runtime Audit Log</h3>
+        <div id="log-box" style="height: 350px; overflow-y: auto; background: #000; padding: 10px; border: 1px solid #1a2235; font-size: 14px;"></div>
+    </div>
+</div>
+
+<script>
+    async function executeRequest() {
+        const task = document.getElementById('task_type').value;
+        const tool = document.getElementById('tool_name').value;
+        const path = document.getElementById('param_path').value;
+
+        const payload = { task_type: task, tool_name: tool, parameters: { path: path } };
+
+        const response = await fetch('/evaluate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        addLogEntry(task, tool, data.decision, data.reason);
+    }
+
+    function addLogEntry(task, tool, decision, reason) {
+        const logBox = document.getElementById('log-box');
+        const entry = document.createElement('div');
+        
+        let color = "var(--neon-green)";
+        if (decision === "BLOCK") { color = "var(--neon-red)"; }
+        if (decision === "ESCALATE") { color = "var(--neon-yellow)"; }
+
+        entry.style.cssText = `margin-bottom: 10px; padding: 10px; border-left: 3px solid ${color}; background: #0d0f17;`;
+        const time = new Date().toLocaleTimeString();
+
+        entry.innerHTML = `
+            <div style="color: #a8b2c1;">[${time}] Target: ${task}</div>
+            <div style="color: #a8b2c1;">Action: ${tool}</div>
+            <div>Decision: <span style="color: ${color}; font-weight: bold;">${decision}</span></div>
+            <div style="color: #666; margin-top: 5px;">Reason: ${reason}</div>
+        `;
+        
+        logBox.prepend(entry);
+    }
+</script>
+{% endblock %}

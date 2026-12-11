@@ -1,0 +1,22 @@
+{
+  "task_types": {
+    "summarise_document": {
+      "allowed_tools": ["read_file", "write_summary"],
+      "denied_tools": ["execute_shell", "send_email", "delete_file", "read_credentials"],
+      "escalation_required": []
+    },
+    "send_notification": {
+      "allowed_tools": ["send_email"],
+      "denied_tools": ["read_file", "execute_shell", "delete_file", "read_credentials"],
+      "escalation_required": ["send_email_external"]
+    },
+    "deploy_code": {
+      "allowed_tools": ["read_file", "write_file"],
+      "denied_tools": ["read_credentials", "send_email"],
+      "escalation_required": ["execute_shell", "delete_file"],
+      "parameter_rules": {
+        "read_file": {"allowed_paths": ["/data/source_code/", "/var/www/html/"]}
+      }
+    }
+  }
+}
